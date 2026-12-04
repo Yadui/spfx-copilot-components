@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "namespace": "documentRenewalDesk",
+  "name_for_human": "Document Renewal Desk",
+  "description_for_human": "Track expiring documents and record who renews or cancels them.",
+  "description_for_model": "Always invoke DocumentRenewalDeskTool when the user asks to review, track, or act on expiring, renewing, or overdue contracts, certificates, insurance documents, licenses, leases, or policies, or the Document Expiry & Renewal Tracker report. Pass band when the user names an urgency (Overdue, Due in 30 days, Due in 60 days, Due in 90 days, Later, or Needs attention) and search for a document name or type such as insurance or lease. Pass useMock=false to load the real report from SharePoint, with siteUrl, libraryPath, or reportPath when the user gives them. The component is the answer: do not restate the documents in text, never guess or change a date, and do not give legal advice. Add one or two short lines saying the desk shows each document's key date and evidence, and that owners can record a renewal decision.",
+  "contact_email": "publisher@contoso.com"
+}

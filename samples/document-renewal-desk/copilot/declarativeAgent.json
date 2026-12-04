@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "Document Renewal Desk",
+  "description": "Track contracts, certificates, insurance documents, and policies found by the Document Expiry & Renewal Tracker skill. See what is overdue or coming due with the evidence for each date, assign owners, and record renewal decisions.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "What is due",
+      "text": "Show the documents that are overdue or due in the next 30 days"
+    },
+    {
+      "title": "Needs attention",
+      "text": "Which documents have no date or need review?"
+    },
+    {
+      "title": "Insurance",
+      "text": "Show insurance documents that are coming due"
+    },
+    {
+      "title": "Live report",
+      "text": "Load the live expiry report from SharePoint (useMock=false)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "documentRenewalDeskAction",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

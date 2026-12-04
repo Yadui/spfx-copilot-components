@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "Document Renewal Desk"
+      },
+      "description": {
+        "default": "Track contracts, certificates, and policies that are overdue or coming due, see the evidence for each date, and record who renews or cancels them."
+      },
+      "components": [
+        "f9255167-8913-4d4f-a0dc-b27f4ce9e1cf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "c1bab177-18ca-475a-833d-3f9e38938520",
+  "developer": {
+    "name": "Manish Yadav",
+    "websiteUrl": "https://github.com/monty0007",
+    "privacyUrl": "https://github.com/monty0007",
+    "termsOfUseUrl": "https://github.com/monty0007"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Document Renewal Desk",
+    "full": "Document Renewal Desk"
+  },
+  "description": {
+    "short": "Track and act on expiring contracts and certificates.",
+    "full": "Document Renewal Desk shows contracts, certificates, insurance documents, and policies by urgency with the evidence for each date, and lets owners record who renews or cancels each one in a SharePoint list."
+  },
+  "accentColor": "#FFFFFF",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "documentRenewalDeskAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": []
+}

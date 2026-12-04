@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "document-renewal-desk-client-side-solution",
+    "id": "d9adc675-06a9-40f8-81da-058e5987a731",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Track and act on expiring contracts, certificates, and policies in Microsoft Copilot."
+      },
+      "longDescription": {
+        "default": "A SharePoint Copilot App that shows documents found by the Document Expiry & Renewal Tracker skill by urgency, with the evidence for each date, and lets owners record renewal decisions in a SharePoint list."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "document-renewal-desk Feature",
+        "description": "The feature that activates elements of the document-renewal-desk solution.",
+        "id": "239bb127-fbb0-48a4-9d49-57295178400d",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/document-renewal-desk.sppkg"
+  }
+}

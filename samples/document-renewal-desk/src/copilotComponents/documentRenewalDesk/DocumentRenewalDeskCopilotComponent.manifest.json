@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "f9255167-8913-4d4f-a0dc-b27f4ce9e1cf",
+  "alias": "DocumentRenewalDeskCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "DocumentRenewalDeskTool",
+      "description": {
+        "default": "Shows contracts, certificates, insurance documents, and policies by urgency (overdue, due in 30, 60, or 90 days, later, needs attention) with the key date, cancel-by date, notice period, auto-renewal, date source, confidence, and evidence for each. Owners can assign an owner and record whether a document is renewed, will be renewed, will be cancelled, or is not needed; each decision is saved to the Renewal Desk Actions list. Use for every request to review, track, or act on expiring or renewing documents. The component carries the data and is the answer: do not restate the documents in text."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/documentRenewalDesk/DocumentRenewalDeskCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

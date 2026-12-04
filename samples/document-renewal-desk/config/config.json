@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "document-renewal-desk": {
+      "components": [
+        {
+          "entrypoint": "./lib/copilotComponents/documentRenewalDesk/DocumentRenewalDeskCopilotComponent.js",
+          "manifest": "./src/copilotComponents/documentRenewalDesk/DocumentRenewalDeskCopilotComponent.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DocumentRenewalDeskCopilotComponentStrings": "lib/copilotComponents/documentRenewalDesk/loc/{locale}.js"
+  }
+}
