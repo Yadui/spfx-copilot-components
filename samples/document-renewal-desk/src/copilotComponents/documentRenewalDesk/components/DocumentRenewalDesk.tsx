@@ -32,6 +32,7 @@ import {
 
 import type { IRenewalAction, IRenewalDocument, IRenewalReport, TBand, TDecision } from '../models/IRenewal';
 import { BAND_ORDER, bandFor, daysUntil } from '../models/bands';
+import { DUE_BANDS, filterDocuments, latestActionFor, selectMostUrgent, sortDocuments } from './deskFilters';
 import type { IDocumentRenewalDeskProps, IDocumentRenewalDeskStrings } from './IDocumentRenewalDeskProps';
 
 type TBadgeColor = 'danger' | 'severe' | 'warning' | 'informative' | 'subtle' | 'important';
@@ -46,9 +47,6 @@ const BAND_COLOR: Record<TBand, TBadgeColor> = {
 };
 
 const DECISIONS: TDecision[] = ['Renewed', 'Will renew', 'Will cancel', 'Not needed', 'Needs review'];
-
-/** Bands that count as "due within 90 days" for the undecided count. */
-const DUE_BANDS: TBand[] = ['Overdue', 'Due in 30 days', 'Due in 60 days', 'Due in 90 days'];
 
 const useStyles = makeStyles({
   provider: {
@@ -199,14 +197,6 @@ const useStyles = makeStyles({
   }
 });
 
-const latestActionFor = (actions: IRenewalAction[], documentId: string): IRenewalAction | undefined =>
-  actions
-    .filter((action) => action.documentId === documentId)
-    .sort((x, y) => (y.created || '').localeCompare(x.created || ''))[0];
-
-const containsText = (value: string | undefined, query: string): boolean =>
-  (value || '').toLowerCase().indexOf(query) !== -1;
-
 const formatDate = (value: string | undefined): string => {
   if (!value) {
     return '';
@@ -302,25 +292,11 @@ const DocumentRenewalDesk: React.FC<IDocumentRenewalDeskProps> = (props) => {
     };
   }, [dataService]);
 
-  const sorted = React.useMemo<IRenewalDocument[]>(() =>
-    [...(report?.documents || [])].sort((x, y) =>
-      BAND_ORDER.indexOf(bandFor(x)) - BAND_ORDER.indexOf(bandFor(y)) ||
-      (x.keyDate || '').localeCompare(y.keyDate || '') ||
-      x.name.localeCompare(y.name)),
-  [report]);
+  const sorted = React.useMemo<IRenewalDocument[]>(() => sortDocuments(report?.documents || []), [report]);
 
-  const filtered = React.useMemo<IRenewalDocument[]>(() => {
-    const query = search.trim().toLowerCase();
-    return sorted.filter((doc) => {
-      if (band && bandFor(doc) !== band) {
-        return false;
-      }
-      if (!showDecided && latestActionFor(actions, doc.id)) {
-        return false;
-      }
-      return !query || containsText(doc.name, query) || containsText(doc.type, query);
-    });
-  }, [sorted, search, band, showDecided, actions]);
+  const filtered = React.useMemo<IRenewalDocument[]>(
+    () => filterDocuments(sorted, actions, { band, query: search, showDecided }),
+    [sorted, search, band, showDecided, actions]);
 
   const selected = filtered.find((doc) => doc.id === selectedId) || filtered[0];
   const counts = BAND_ORDER.reduce<Record<TBand, number>>((acc, item) => {
@@ -424,7 +400,8 @@ const DocumentRenewalDesk: React.FC<IDocumentRenewalDeskProps> = (props) => {
     : <Text size={200} className={styles.muted}>{doc.status}</Text>;
 
   if (!isFullscreen) {
-    const top = openDue[0];
+    const top = selectMostUrgent(sorted, actions, { band, query: search });
+    const hasFilter = Boolean(band || search.trim());
     return wrap(
       <div className={styles.inline}>
         <div className={styles.spread}>
@@ -447,6 +424,7 @@ const DocumentRenewalDesk: React.FC<IDocumentRenewalDeskProps> = (props) => {
               <div className={styles.stat}><span className={styles.statValue}>{openDue.length}</span><Text size={200} className={styles.muted}>{strings.OpenLabel}</Text></div>
               <div className={styles.stat}><span className={styles.statValue}>{decidedCount}</span><Text size={200} className={styles.muted}>{strings.DecidedLabel}</Text></div>
             </div>
+            {!top && hasFilter && <Text className={styles.muted}>{strings.NoMatchesLabel}</Text>}
             {top && (
               <div className={styles.card}>
                 <div className={styles.spread}>
